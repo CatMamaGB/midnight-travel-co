@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { serviceSummaries } from "@/lib/services";
+import { getEditableContent } from "@/lib/contentRepository";
 
 interface ServiceCardProps {
   title: string;
@@ -54,7 +54,9 @@ function ServiceCard({ title, description, href, accentColor }: ServiceCardProps
   );
 }
 
-export default function ServiceCards() {
+export default async function ServiceCards() {
+  const serviceSummaries = await getEditableContent("serviceSummaries");
+
   return (
     <section className="py-20 bg-cloud">
       <div className="max-w-7xl mx-auto px-4">

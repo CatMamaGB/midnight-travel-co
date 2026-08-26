@@ -63,8 +63,14 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${openSans.variable} bg-white text-charcoal antialiased`}
       >
+        <a
+          href="#main-content"
+          className="sr-only fixed left-4 top-4 z-50 rounded bg-white px-4 py-2 text-midnight shadow focus:not-sr-only"
+        >
+          Skip to main content
+        </a>
         <Header />
-        {children}
+        <div id="main-content">{children}</div>
         <Footer />
       </body>
     </html>

@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, LEGAL_LAST_UPDATED, SITE_NAME } from "@/lib/site";
+
+export const metadata = buildPageMetadata(
+  "Cookie Policy",
+  "Review Midnight Travel Co's cookie practices and your available choices.",
+  "/cookie-policy"
+);
 
 export default function CookiePolicy() {
   return (

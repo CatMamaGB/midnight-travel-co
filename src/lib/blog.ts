@@ -1,12 +1,14 @@
-import { blogPosts } from "@/content/blog";
 import { BLOG_CATEGORY_TAXONOMY } from "@/lib/blogCategories";
+import { getPublishedBlogPosts } from "@/lib/blogRepository";
 export type { BlogPost, BlogSection } from "@/content/blog/types";
 
-export function getAllBlogPosts() {
-  return blogPosts;
+export async function getAllBlogPosts() {
+  return getPublishedBlogPosts();
 }
 
-export function getBlogPostBySlug(slug: string) {
+export async function getBlogPostBySlug(slug: string) {
+  const blogPosts = await getAllBlogPosts();
+
   return blogPosts.find((post) => post.slug === slug);
 }
 
@@ -18,7 +20,9 @@ export function slugifyBlogCategory(category: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-export function getBlogPostsByCategorySlug(categorySlug: string) {
+export async function getBlogPostsByCategorySlug(categorySlug: string) {
+  const blogPosts = await getAllBlogPosts();
+
   return blogPosts.filter((post) => slugifyBlogCategory(post.category) === categorySlug);
 }
 

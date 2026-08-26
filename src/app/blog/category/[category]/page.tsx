@@ -37,7 +37,7 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
     notFound();
   }
 
-  const posts = getBlogPostsByCategorySlug(categoryConfig.slug);
+  const posts = await getBlogPostsByCategorySlug(categoryConfig.slug);
 
   return (
     <main className="min-h-screen bg-cloud">

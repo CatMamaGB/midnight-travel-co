@@ -4,7 +4,7 @@ import CTASection from "@/components/CTASection";
 import FunnelCardGrid from "@/components/FunnelCardGrid";
 import PlanningProcessSection from "@/components/PlanningProcessSection";
 import TripTypeTestimonials from "@/components/TripTypeTestimonials";
-import { destinationCards } from "@/lib/funnel";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata(
@@ -13,7 +13,9 @@ export const metadata: Metadata = buildPageMetadata(
   "/destinations"
 );
 
-export default function DestinationsHubPage() {
+export default async function DestinationsHubPage() {
+  const destinationCards = await getEditableContent("destinationCards");
+
   return (
     <main className="min-h-screen bg-cloud">
       <section className="bg-white">

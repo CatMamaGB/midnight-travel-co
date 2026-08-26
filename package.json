@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "test": "jest --runInBand"
@@ -14,6 +14,7 @@
     "@upstash/redis": "^1.38.0",
     "googleapis": "^172.0.0",
     "next": "16.1.6",
+    "next-auth": "^5.0.0-beta.32",
     "nodemailer": "^8.0.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",

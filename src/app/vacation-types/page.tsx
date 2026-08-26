@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
 import FunnelCardGrid from "@/components/FunnelCardGrid";
-import { vacationTypeCards } from "@/lib/funnel";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata(
@@ -11,7 +11,9 @@ export const metadata: Metadata = buildPageMetadata(
   "/vacation-types"
 );
 
-export default function VacationTypesHubPage() {
+export default async function VacationTypesHubPage() {
+  const vacationTypeCards = await getEditableContent("vacationTypeCards");
+
   return (
     <main className="min-h-screen bg-cloud">
       <section className="bg-white">

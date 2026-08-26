@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, HOST_AGENCY_NAME, LEGAL_LAST_UPDATED, SITE_NAME } from "@/lib/site";
+
+export const metadata = buildPageMetadata(
+  "Travel Disclosures",
+  "Review Midnight Travel Co's travel-planning and host-agency disclosures.",
+  "/disclosures"
+);
 
 export default function Disclosures() {
   return (

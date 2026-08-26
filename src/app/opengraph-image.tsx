@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
 export const size = {
   width: 1200,
@@ -9,8 +9,6 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
-  const logoMarkUrl = new URL("/logo-mark.svg", SITE_URL).toString();
-
   return new ImageResponse(
     (
       <div
@@ -39,7 +37,7 @@ export default function OpenGraphImage() {
             opacity: 0.8,
           }}
         >
-          ✦ ✦ ✦
+          • • •
         </div>
         <div
           style={{
@@ -60,13 +58,16 @@ export default function OpenGraphImage() {
               padding: 14,
             }}
           >
-            <img
-              src={logoMarkUrl}
-              width={124}
-              height={124}
-              alt={`${SITE_NAME} logo`}
-              style={{ objectFit: "contain" }}
-            />
+            <div
+              style={{
+                color: "#EFBEB7",
+                fontSize: 42,
+                fontWeight: 700,
+                letterSpacing: 3,
+              }}
+            >
+              MTC
+            </div>
           </div>
           <div
             style={{

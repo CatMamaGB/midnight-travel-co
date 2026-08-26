@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
 import FunnelCardGrid from "@/components/FunnelCardGrid";
-import { planningToolCards } from "@/lib/funnel";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata(
@@ -11,7 +11,9 @@ export const metadata: Metadata = buildPageMetadata(
   "/planning-tools"
 );
 
-export default function PlanningToolsHubPage() {
+export default async function PlanningToolsHubPage() {
+  const planningToolCards = await getEditableContent("planningToolCards");
+
   return (
     <main className="min-h-screen bg-cloud">
       <section className="bg-white">

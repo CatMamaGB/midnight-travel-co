@@ -9,7 +9,7 @@ const routes = [
   "/destinations/disney-world",
   "/destinations/disneyland",
   "/destinations/universal-orlando",
-  "/destinations/universal-hollywood",
+  "/destinations/adventures-by-disney",
   "/destinations/disney-cruise-line",
   "/destinations/aulani",
   "/vacation-types",
@@ -34,6 +34,7 @@ const routes = [
   "/blog",
   "/blog/category/disney",
   "/blog/category/universal",
+  "/blog/category/cruises",
   "/blog/category/travel-tips",
   "/blog/category/food-guides",
   "/blog/category/group-travel",
@@ -49,9 +50,10 @@ const routes = [
   "/accessibility",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const blogRoutes = getAllBlogPosts().map((post) => ({
+  const posts = await getAllBlogPosts();
+  const blogRoutes = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.publishedAt),
   }));

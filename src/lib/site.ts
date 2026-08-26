@@ -20,7 +20,7 @@ export const DESTINATION_LINKS = [
   { href: "/destinations/disney-world", label: "Walt Disney World" },
   { href: "/destinations/disneyland", label: "Disneyland" },
   { href: "/destinations/universal-orlando", label: "Universal Orlando" },
-  { href: "/destinations/universal-hollywood", label: "Universal Hollywood" },
+  { href: "/destinations/adventures-by-disney", label: "Adventures by Disney" },
   { href: "/destinations/disney-cruise-line", label: "Disney Cruise Line" },
   { href: "/destinations/aulani", label: "Aulani" },
 ] as const;

@@ -18,11 +18,12 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 py-20 text-center">
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-light mb-6 leading-tight tracking-tight">
-          Disney &amp; Universal Vacation Planning
+          Disney Travel Advisor
           <span className="block text-gold font-normal mt-2">Built Around Your Family</span>
         </h1>
         <p className="text-xl md:text-2xl text-cloud/90 mb-4 max-w-3xl mx-auto leading-relaxed font-light">
-          Independent advisor support for Disney World, Disneyland, Universal Orlando, and more.
+          Independent Affiliate of Mainstreet Travel supporting Disney World, Disneyland,
+          Disney Cruise Line, Adventures by Disney, and more.
         </p>
         <p className="text-lg text-silver mb-12 max-w-2xl mx-auto leading-relaxed">
           Stop juggling blogs and spreadsheets. Get a clear park plan, dining strategy, and

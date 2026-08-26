@@ -11,8 +11,8 @@ export const metadata: Metadata = buildPageMetadata(
   "/blog"
 );
 
-export default function Blog() {
-  const posts = getAllBlogPosts();
+export default async function Blog() {
+  const posts = await getAllBlogPosts();
 
   return (
     <main className="min-h-screen bg-cloud">

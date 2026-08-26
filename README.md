@@ -10,6 +10,8 @@ Marketing and lead-capture site for The Midnight Travel Co., built with Next.js,
 - Tailwind CSS
 - Nodemailer with Gmail SMTP
 - Google Sheets API or Google Apps Script for inquiry storage
+- Auth.js with Google sign-in for the admin portal
+- Google Sheets + Google Drive for admin-managed blogs and site content
 - Upstash Redis (optional durable rate limiting)
 - Cloudflare Turnstile (optional bot protection)
 
@@ -47,6 +49,7 @@ Key routes include:
 - `/thank-you` confirmation page with clear next steps
 - `/privacy-policy`, `/terms-of-service`, `/cookie-policy`, `/disclosures`, `/accessibility`
 - `/blog` and dynamic blog entries from `src/content/blog/`
+- `/admin` Google-login portal for publishing blogs, reviewing inquiries, editing selected site content, and checking audit history
 
 ## Contact Form Flow
 
@@ -87,6 +90,10 @@ Core variables:
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET_KEY`
 - `ALERT_WEBHOOK_URL`
+- `AUTH_SECRET`
+- `GOOGLE_OAUTH_CLIENT_ID`
+- `GOOGLE_OAUTH_CLIENT_SECRET`
+- `ADMIN_EMAIL`
 
 For direct Sheets API:
 
@@ -94,6 +101,11 @@ For direct Sheets API:
 - `GOOGLE_SHEETS_SHEET_NAME`
 - `GOOGLE_CLIENT_EMAIL`
 - `GOOGLE_PRIVATE_KEY`
+- `GOOGLE_ADMIN_BLOG_SHEET_NAME`
+- `GOOGLE_ADMIN_CONTENT_SHEET_NAME`
+- `GOOGLE_ADMIN_AUDIT_SHEET_NAME`
+- `GOOGLE_DRIVE_BLOG_FOLDER_ID`
+- `GOOGLE_DRIVE_MEDIA_FOLDER_ID`
 - `UPSTASH_REDIS_REST_URL`
 - `UPSTASH_REDIS_REST_TOKEN`
 
@@ -106,9 +118,31 @@ For Apps Script fallback:
 
 Detailed setup instructions live in `EMAIL_SETUP.md`.
 
+## Admin Portal
+
+The admin portal lives at `/admin` and uses Google sign-in through Auth.js. Only the email in
+`ADMIN_EMAIL` is allowed through the portal. Configure these Google OAuth callback URLs:
+
+```text
+http://localhost:3000/api/auth/callback/google
+https://themidnighttravelco.com/api/auth/callback/google
+```
+
+The portal uses the existing Google service account for Sheets/Drive operations. Share the
+spreadsheet plus Drive folders with the service account email. Required tabs:
+
+- `Inquiries`
+- `BlogPosts`
+- `ContentItems`
+- `AdminAudit`
+
+The Blog page can seed the current source posts into Google storage, then future drafts and
+published posts can be managed from the portal without code deployments.
+
 ## Blog Authoring
 
-Blog posts now use a one-file-per-post structure under `src/content/blog/`.
+Blog posts can be created and published from `/admin/blog`. The original one-file-per-post
+structure under `src/content/blog/` remains as a fallback and as the one-time migration source.
 
 See `docs/blog-authoring.md` for the authoring workflow.
 

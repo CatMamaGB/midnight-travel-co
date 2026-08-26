@@ -29,7 +29,7 @@ export const disneyVsUniversalForFirstTimeFamilies: BlogPost = {
           { travelerType: "Teens and thrill seekers", bestDestination: "Universal Orlando" },
           { travelerType: "Harry Potter fans", bestDestination: "Universal Orlando" },
           { travelerType: "Character-focused kids", bestDestination: "Disney World" },
-          { travelerType: "Shorter California trip", bestDestination: "Disneyland or Universal Hollywood" },
+          { travelerType: "Shorter California trip", bestDestination: "Disneyland" },
         ],
       },
     },

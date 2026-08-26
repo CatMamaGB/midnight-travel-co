@@ -44,6 +44,9 @@ export interface OfferCard {
   id: string;
   title: string;
   description: string;
+  publishedAt?: string;
+  expiresAt?: string;
+  updatedAt?: string;
   whoItsFor: string;
   timeline: string;
   offerDetails: string[];
@@ -79,11 +82,11 @@ export const destinationCards: FunnelCard[] = [
     ctaLabel: "Explore Universal Orlando",
   },
   {
-    title: "Universal Hollywood",
+    title: "Adventures by Disney",
     description:
-      "Plan a studio-focused California getaway with curated park strategy and city add-on ideas.",
-    href: "/destinations/universal-hollywood",
-    ctaLabel: "Explore Universal Hollywood",
+      "Explore guided Disney vacations with immersive itineraries, family-friendly pacing, and elevated service.",
+    href: "/destinations/adventures-by-disney",
+    ctaLabel: "Explore Adventures by Disney",
   },
   {
     title: "Disney Cruise Line",
@@ -236,7 +239,7 @@ export const specialOfferCards: OfferCard[] = [
     id: "universal-deals",
     title: "Universal Deals",
     description:
-      "Bundle options with preferred hotels and ticket packages for Universal Orlando and Hollywood.",
+      "Bundle options with preferred hotels and ticket packages for Universal Orlando.",
     whoItsFor: "Travelers prioritizing thrill rides, efficient park days, and bundled package value.",
     timeline: "Seasonal and event-driven",
     offerDetails: [
@@ -260,7 +263,7 @@ export const specialOfferCards: OfferCard[] = [
       "/contact?source=special-offers&destination=Universal%20Orlando&tripType=group-travel",
     secondaryLabel: "Request Universal Offer Match",
     relatedLinks: [
-      { label: "Universal Hollywood Guide", href: "/destinations/universal-hollywood" },
+      { label: "Universal Express Pass Guide", href: "/planning-tools/universal-express-pass-guide" },
       { label: "Crowd Calendar Guide", href: "/planning-tools/crowd-calendar" },
       { label: "Group Travel Planning", href: "/vacation-types/group-travel" },
     ],

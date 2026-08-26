@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CTASection from "@/components/CTASection";
-import { faqs } from "@/lib/faqs";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata(
@@ -9,7 +9,8 @@ export const metadata: Metadata = buildPageMetadata(
   "/faq"
 );
 
-export default function FAQ() {
+export default async function FAQ() {
+  const faqs = await getEditableContent("faqs");
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

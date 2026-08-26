@@ -7,7 +7,7 @@ const destinationMultipliers = {
   disneyWorld: 1.15,
   disneyland: 1.05,
   universalOrlando: 1,
-  universalHollywood: 1.1,
+  adventuresByDisney: 1.6,
 } as const;
 
 const travelStyleMultipliers = {
@@ -26,7 +26,7 @@ const destinationLabels = {
   disneyWorld: "Walt Disney World",
   disneyland: "Disneyland",
   universalOrlando: "Universal Orlando",
-  universalHollywood: "Universal Hollywood",
+  adventuresByDisney: "Adventures by Disney",
 } as const;
 
 export default function BudgetEstimator() {
@@ -111,7 +111,7 @@ export default function BudgetEstimator() {
             <option value="disneyWorld">Walt Disney World</option>
             <option value="disneyland">Disneyland</option>
             <option value="universalOrlando">Universal Orlando</option>
-            <option value="universalHollywood">Universal Hollywood</option>
+            <option value="adventuresByDisney">Adventures by Disney</option>
           </select>
         </label>
 

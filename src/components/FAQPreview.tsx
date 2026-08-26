@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { faqs } from "@/lib/faqs";
+import { getEditableContent } from "@/lib/contentRepository";
 
-export default function FAQPreview() {
+export default async function FAQPreview() {
+  const faqs = await getEditableContent("faqs");
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-4xl mx-auto px-4">

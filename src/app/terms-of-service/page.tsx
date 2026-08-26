@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, LEGAL_LAST_UPDATED, SITE_NAME } from "@/lib/site";
+
+export const metadata = buildPageMetadata(
+  "Terms of Service",
+  "Read the terms governing Midnight Travel Co travel-planning services and website use.",
+  "/terms-of-service"
+);
 
 export default function TermsOfService() {
   return (

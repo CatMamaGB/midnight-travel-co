@@ -17,6 +17,8 @@ Use this flow for the cleanest day-to-day process:
    - an internal notification to `travel.midnightco@gmail.com`
    - a confirmation email to the traveler
 5. Your team manages the inquiry from the sheet using status columns and Gmail labels.
+6. The `/admin/inquiries` portal can also read the sheet and update `Status`, `Assigned To`, and
+   `Internal Notes`.
 
 ## Sheet Structure
 
@@ -29,6 +31,10 @@ Expected columns:
 - `Submitted At`
 - `Lead ID`
 - `Source`
+- `Landing Page`
+- `UTM Source`
+- `UTM Medium`
+- `UTM Campaign`
 - `Status`
 - `First Name`
 - `Last Name`
@@ -70,7 +76,8 @@ This is the recommended setup for production.
 2. Create a new spreadsheet.
 3. Name it something like `Midnight Travel Co Leads`.
 4. Rename the first tab to `Inquiries`.
-5. Copy the spreadsheet ID from the URL.
+5. Add admin tabs named `BlogPosts`, `ContentItems`, and `AdminAudit`.
+6. Copy the spreadsheet ID from the URL.
 
 Example:
 
@@ -102,14 +109,17 @@ From that JSON file you will need:
 - `client_email`
 - `private_key`
 
-### Step 4: Share the sheet with the service account
+### Step 4: Share the sheet and Drive folders with the service account
 
 1. Open your Google Sheet.
 2. Click `Share`.
 3. Add the service account email from `client_email`.
 4. Give it `Editor` access.
+5. Create private Google Drive folders for blog content JSON and uploaded blog media.
+6. Share both folders with the same service account email.
+7. Copy each Drive folder ID from its URL.
 
-If you skip this step, writes will fail even if the API credentials are correct.
+If you skip these sharing steps, admin reads and writes will fail even if the API credentials are correct.
 
 ### Step 5: Configure `.env.local`
 
@@ -126,6 +136,11 @@ ALERT_WEBHOOK_URL=https://hooks.slack.com/services/your/webhook/url
 CONTACT_STORAGE_PROVIDER=sheets
 GOOGLE_SHEETS_SPREADSHEET_ID=your-spreadsheet-id
 GOOGLE_SHEETS_SHEET_NAME=Inquiries
+GOOGLE_ADMIN_BLOG_SHEET_NAME=BlogPosts
+GOOGLE_ADMIN_CONTENT_SHEET_NAME=ContentItems
+GOOGLE_ADMIN_AUDIT_SHEET_NAME=AdminAudit
+GOOGLE_DRIVE_BLOG_FOLDER_ID=your-private-blog-content-folder-id
+GOOGLE_DRIVE_MEDIA_FOLDER_ID=your-blog-media-folder-id
 GOOGLE_CLIENT_EMAIL=your-service-account@your-project.iam.gserviceaccount.com
 GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY_HERE\n-----END PRIVATE KEY-----\n"
 UPSTASH_REDIS_REST_URL=your-upstash-rest-url
@@ -137,6 +152,28 @@ Important:
 - Keep the surrounding quotes on `GOOGLE_PRIVATE_KEY`
 - Keep the `\n` characters exactly as shown
 - Restart the dev server after updating env vars
+
+## Google Admin Login
+
+The admin portal uses Auth.js with Google OAuth. In Google Cloud, create an OAuth client for the
+website and add these authorized redirect URIs:
+
+```text
+http://localhost:3000/api/auth/callback/google
+https://themidnighttravelco.com/api/auth/callback/google
+```
+
+Then configure:
+
+```env
+AUTH_SECRET=generate-a-long-random-secret
+AUTH_TRUST_HOST=true
+GOOGLE_OAUTH_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_OAUTH_CLIENT_SECRET=your-google-oauth-client-secret
+ADMIN_EMAIL=owner@gmail.com
+```
+
+Only `ADMIN_EMAIL` can access `/admin`; every other Google account is rejected.
 
 ## Option B: Google Apps Script Fallback
 

@@ -12,7 +12,9 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllBlogPosts().map((post) => ({
+  const posts = await getAllBlogPosts();
+
+  return posts.map((post) => ({
     slug: post.slug,
   }));
 }
@@ -21,7 +23,7 @@ export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     return {};
@@ -53,13 +55,14 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  const relatedPosts = getAllBlogPosts()
+  const posts = await getAllBlogPosts();
+  const relatedPosts = posts
     .filter((candidate) => candidate.slug !== post.slug)
     .sort((firstPost, secondPost) => Number(secondPost.category === post.category) - Number(firstPost.category === post.category))
     .slice(0, 2);

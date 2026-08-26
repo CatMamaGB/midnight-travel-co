@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { POST } from "@/app/api/contact/route";
 import { sendOperationalAlert } from "@/lib/alerts";
 import { storeContactInquiry } from "@/lib/contactStorage";
-import { sendConfirmationEmail, sendNotificationEmail } from "@/lib/email";
+import { sendConfirmationEmail, sendNotificationEmail, sendNurtureKickoffEmail } from "@/lib/email";
 import { checkContactRateLimit } from "@/lib/rateLimit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { FormData } from "@/types/form";
@@ -10,6 +10,7 @@ import { FormData } from "@/types/form";
 jest.mock("@/lib/email", () => ({
   sendNotificationEmail: jest.fn(),
   sendConfirmationEmail: jest.fn(),
+  sendNurtureKickoffEmail: jest.fn(),
 }));
 
 jest.mock("@/lib/contactStorage", () => ({
@@ -33,6 +34,9 @@ const mockSendNotificationEmail = sendNotificationEmail as jest.MockedFunction<
 >;
 const mockSendConfirmationEmail = sendConfirmationEmail as jest.MockedFunction<
   typeof sendConfirmationEmail
+>;
+const mockSendNurtureKickoffEmail = sendNurtureKickoffEmail as jest.MockedFunction<
+  typeof sendNurtureKickoffEmail
 >;
 const mockStoreContactInquiry = storeContactInquiry as jest.MockedFunction<
   typeof storeContactInquiry
@@ -99,6 +103,7 @@ describe("POST /api/contact", () => {
     });
     mockSendNotificationEmail.mockResolvedValue({ success: true });
     mockSendConfirmationEmail.mockResolvedValue({ success: true });
+    mockSendNurtureKickoffEmail.mockResolvedValue({ success: true });
     mockStoreContactInquiry.mockResolvedValue({
       provider: "sheets",
       success: true,

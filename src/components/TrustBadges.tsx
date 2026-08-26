@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function TrustBadges() {
   const badges = [
-    { label: "Independent Advisor (Host: Mainstreet Travel)", icon: "✓" },
-    { label: "Disney + Universal Specialist Planning", icon: "✓" },
+    { label: "Independent Affiliate of Mainstreet Travel", icon: "✓" },
+    { label: "Disney Travel Advisor Planning", icon: "✓" },
     { label: "Replies Within 24-48 Hours", icon: "✓" },
     { label: "Personalized Itinerary + Booking Support", icon: "✓" },
   ];

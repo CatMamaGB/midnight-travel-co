@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
-import { specialOfferCards } from "@/lib/funnel";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 import { SPECIAL_OFFER_LINKS } from "@/lib/site";
 
@@ -11,12 +11,29 @@ export const metadata: Metadata = buildPageMetadata(
   "/special-offers"
 );
 
-export default function SpecialOffersPage() {
-  const today = new Date().toLocaleDateString("en-US", {
+function formatOfferDate(value?: string) {
+  if (!value) {
+    return null;
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return date.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
   });
+}
+
+export default async function SpecialOffersPage() {
+  const specialOfferCards = await getEditableContent("specialOfferCards");
+  const lastUpdated = specialOfferCards
+    .map((offer) => formatOfferDate(offer.updatedAt || offer.publishedAt))
+    .filter(Boolean)[0];
 
   return (
     <main className="min-h-screen bg-cloud">
@@ -33,9 +50,11 @@ export default function SpecialOffersPage() {
             windows instead of guessing. Offer details change quickly, so this page is refreshed
             often.
           </p>
-          <p className="mt-5 text-sm font-medium uppercase tracking-[0.15em] text-charcoal/60">
-            Last updated: {today}
-          </p>
+          {lastUpdated && (
+            <p className="mt-5 text-sm font-medium uppercase tracking-[0.15em] text-charcoal/60">
+              Last updated: {lastUpdated}
+            </p>
+          )}
         </div>
       </section>
 
@@ -71,6 +90,12 @@ export default function SpecialOffersPage() {
                   <p className="text-sm font-medium uppercase tracking-[0.15em] text-charcoal/60">
                     {offer.timeline}
                   </p>
+                  {(offer.publishedAt || offer.expiresAt) && (
+                    <p className="mt-3 text-sm text-charcoal/60">
+                      {formatOfferDate(offer.publishedAt) && `Published ${formatOfferDate(offer.publishedAt)}`}
+                      {formatOfferDate(offer.expiresAt) && ` · Expires ${formatOfferDate(offer.expiresAt)}`}
+                    </p>
+                  )}
                 </div>
                 <div className="rounded-xl border border-silver/60 p-6">
                   <h3 className="mb-3 text-lg font-semibold text-midnight">Offer details</h3>

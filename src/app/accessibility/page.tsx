@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, LEGAL_LAST_UPDATED, SITE_NAME } from "@/lib/site";
+
+export const metadata = buildPageMetadata(
+  "Accessibility Statement",
+  "Read Midnight Travel Co's commitment to an accessible online experience.",
+  "/accessibility"
+);
 
 export default function Accessibility() {
   return (

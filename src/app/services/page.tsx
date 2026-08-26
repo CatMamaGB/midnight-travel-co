@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CTASection from "@/components/CTASection";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
-import { serviceSummaries } from "@/lib/services";
 
 export const metadata: Metadata = buildPageMetadata(
   "Services",
@@ -10,7 +10,9 @@ export const metadata: Metadata = buildPageMetadata(
   "/services"
 );
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const serviceSummaries = await getEditableContent("serviceSummaries");
+
   return (
     <main className="min-h-screen bg-cloud">
       <section className="bg-white">

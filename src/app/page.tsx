@@ -9,17 +9,24 @@ import FunnelCardGrid from "@/components/FunnelCardGrid";
 import PlanningProcessSection from "@/components/PlanningProcessSection";
 import ServiceCards from "@/components/ServiceCards";
 import TripTypeTestimonials from "@/components/TripTypeTestimonials";
-import { destinationCards, planningToolCards, specialOfferCards, vacationTypeCards } from "@/lib/funnel";
+import { getEditableContent } from "@/lib/contentRepository";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata(
-  "Disney & Universal Vacation Planner",
-  "Plan first-time Disney and Universal family vacations with itinerary strategy, dining guidance, Lightning Lane and Express Pass support, and advisor-backed booking help.",
+  "Disney Travel Advisor",
+  "Plan Disney vacations with itinerary strategy, dining guidance, Lightning Lane support, and advisor-backed booking help through an Independent Affiliate of Mainstreet Travel.",
   "/",
-  ["disney vacation planner", "universal vacation planner", "first time disney planner"]
+  ["disney travel advisor", "disney vacation planner", "first time disney planner"]
 );
 
-export default function Home() {
+export default async function Home() {
+  const [destinationCards, vacationTypeCards, planningToolCards, specialOfferCards] = await Promise.all([
+    getEditableContent("destinationCards"),
+    getEditableContent("vacationTypeCards"),
+    getEditableContent("planningToolCards"),
+    getEditableContent("specialOfferCards"),
+  ]);
+
   return (
     <main className="min-h-screen">
       <Hero />

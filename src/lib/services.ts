@@ -14,9 +14,9 @@ export const serviceSummaries: ServiceSummary[] = [
     accentColor: "bg-gold",
   },
   {
-    title: "Universal Orlando & Hollywood",
+    title: "Universal Orlando",
     description:
-      "Express Pass value checks, hotel strategy, early-entry planning, and ride-focused itineraries for Universal trips.",
+      "Express Pass value checks, hotel strategy, early-entry planning, and ride-focused itineraries for Universal Orlando trips.",
     href: "/destinations/universal-orlando",
     accentColor: "bg-gold",
   },
@@ -28,10 +28,10 @@ export const serviceSummaries: ServiceSummary[] = [
     accentColor: "bg-gold",
   },
   {
-    title: "Universal Hollywood",
+    title: "Adventures by Disney",
     description:
-      "Studio-focused California trips with park strategy, hotel recommendations, and Los Angeles add-on planning.",
-    href: "/destinations/universal-hollywood",
+      "Guided Disney itineraries with family-friendly pacing, immersive experiences, and detail-heavy planning support.",
+    href: "/destinations/adventures-by-disney",
     accentColor: "bg-gold",
   },
 ];

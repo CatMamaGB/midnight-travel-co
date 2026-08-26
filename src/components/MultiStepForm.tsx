@@ -249,7 +249,7 @@ export default function MultiStepForm() {
 
   const handleNext = () => {
     if (validateStep(currentStep)) {
-      setCurrentStep((prev) => Math.min(prev + 1, TOTAL_STEPS));
+      setCurrentStep((prev) => Math.min(prev + 1, totalSteps));
     }
   };
 
@@ -381,7 +381,7 @@ export default function MultiStepForm() {
 
           {renderStep()}
 
-          {currentStep === 7 && turnstileSiteKey && (
+          {currentStep === totalSteps && turnstileSiteKey && (
             <div className="mt-6 rounded-lg border border-silver/40 bg-cloud/60 p-4">
               <p className="mb-3 text-sm text-charcoal/80">
                 Complete the spam protection check before submitting your inquiry.
