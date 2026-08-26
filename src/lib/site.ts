@@ -1,6 +1,13 @@
 export const SITE_NAME = "The Midnight Travel Co.";
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://themidnighttravelco.com";
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.themidnighttravelco.com";
+
+// The apex domain redirects to www; social crawlers are more reliable when
+// canonical and image URLs point directly to the final destination.
+export const SITE_URL = configuredSiteUrl.replace(
+  /^https?:\/\/themidnighttravelco\.com(?=\/|$)/,
+  "https://www.themidnighttravelco.com"
+);
 export const SITE_DESCRIPTION =
   "Luxury travel planning for Disney, Universal, VIP concierge services, special occasions, and group experiences.";
 export const CONTACT_EMAIL = "travel.midnightco@gmail.com";
