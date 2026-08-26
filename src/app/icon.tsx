@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const size = {
-  width: 64,
-  height: 64,
+  width: 512,
+  height: 512,
 };
 
 export const contentType = "image/png";
@@ -19,8 +19,11 @@ export default function Icon() {
           justifyContent: "center",
           background: "#0B132B",
           color: "#EFBEB7",
-          borderRadius: 12,
-          fontSize: 34,
+          borderRadius: 112,
+          border: "20px solid #EFBEB7",
+          fontSize: 320,
+          lineHeight: 1,
+          paddingBottom: 40,
         }}
       >
         ☾

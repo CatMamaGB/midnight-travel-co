@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { faqs } from "@/lib/faqs";
 import { destinationCards, planningToolCards, specialOfferCards, vacationTypeCards } from "@/lib/funnel";
 import { serviceSummaries } from "@/lib/services";
@@ -64,7 +65,7 @@ async function getContentRows() {
   return readSheetRows(sheets, spreadsheetId, contentItems);
 }
 
-export async function getEditableContentItems() {
+export const getEditableContentItems = cache(async () => {
   const defaults = Object.entries(editableContentDefaults).map(([key, value]) => ({
     key: key as EditableContentKey,
     label: editableContentLabels[key as EditableContentKey],
@@ -98,7 +99,7 @@ export async function getEditableContentItems() {
     console.error("Unable to read editable content from Google Sheets:", error);
     return defaults;
   }
-}
+});
 
 export async function getEditableContent<T extends EditableContentKey>(key: T) {
   const items = await getEditableContentItems();

@@ -8,7 +8,9 @@ export default function Hero() {
         src="/home-hero-collage.png"
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
+        quality={60}
         sizes="100vw"
         className="object-cover object-center"
         aria-hidden="true"

@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="space-y-3 text-sm text-cloud/80">
             {PRIMARY_NAV_LINKS.map((link) => (
               <div key={link.href}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link href={link.href} prefetch={false} className="transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </div>
@@ -45,7 +45,7 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-cloud/80">
               {DESTINATION_LINKS.slice(0, 4).map((link) => (
                 <div key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-white">
+                  <Link href={link.href} prefetch={false} className="transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </div>
@@ -60,7 +60,7 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-cloud/80">
               {VACATION_TYPE_LINKS.slice(0, 4).map((link) => (
                 <div key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-white">
+                  <Link href={link.href} prefetch={false} className="transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </div>
@@ -76,7 +76,7 @@ export default function Footer() {
           <div className="space-y-3 text-sm text-cloud/80">
             {PLANNING_TOOL_LINKS.slice(0, 4).map((link) => (
               <div key={link.href}>
-                <Link href={link.href} className="transition-colors hover:text-white">
+                <Link href={link.href} prefetch={false} className="transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </div>
@@ -90,7 +90,7 @@ export default function Footer() {
             <div className="space-y-3 text-sm text-cloud/80">
               {SPECIAL_OFFER_LINKS.slice(0, 4).map((link) => (
                 <div key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-white">
+                  <Link href={link.href} prefetch={false} className="transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </div>
@@ -111,6 +111,7 @@ export default function Footer() {
             <div>
               <Link
                 href="/contact?source=footer"
+                prefetch={false}
                 className="inline-flex rounded-md bg-gold px-4 py-2 font-medium text-midnight transition-opacity hover:opacity-90"
               >
                 Start Planning My Trip
@@ -125,7 +126,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} The Midnight Travel Co. All rights reserved.</p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="transition-colors hover:text-white">
+              <Link key={link.href} href={link.href} prefetch={false} className="transition-colors hover:text-white">
                 {link.label}
               </Link>
             ))}
