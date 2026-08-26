@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/social-share.png",
         width: 1200,
         height: 630,
         alt: "The Midnight Travel Co. — curated travel planning",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} | Premium Travel Planning & VIP Concierge Services`,
     description: SITE_DESCRIPTION,
-    images: ["/twitter-image"],
+    images: ["/social-share.png"],
   },
 };
 

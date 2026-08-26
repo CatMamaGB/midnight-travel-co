@@ -42,13 +42,13 @@ export async function generateMetadata({
       type: "article",
       url: `${SITE_URL}/blog/${post.slug}`,
       siteName: SITE_NAME,
-      images: ["/opengraph-image"],
+      images: ["/social-share.png"],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: ["/twitter-image"],
+      images: ["/social-share.png"],
     },
   };
 }

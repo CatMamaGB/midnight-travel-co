@@ -20,13 +20,13 @@ export function buildPageMetadata(
       url: `${SITE_URL}${path === "/" ? "" : path}`,
       siteName: SITE_NAME,
       type: "website",
-      images: ["/opengraph-image"],
+      images: ["/social-share.png"],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
-      images: ["/twitter-image"],
+      images: ["/social-share.png"],
     },
   };
 }
