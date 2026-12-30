@@ -8,7 +8,7 @@ export default function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-midnight/15 text-midnight transition-colors hover:border-midnight hover:bg-cloud"
