@@ -2,6 +2,8 @@
 
 Marketing and lead-capture site for The Midnight Travel Co., built with Next.js, React, TypeScript, and Tailwind CSS.
 
+**Live site:** https://www.themidnighttravelco.com
+
 ## Tech Stack
 
 - Next.js App Router
@@ -43,7 +45,7 @@ The project uses the Next.js App Router under `src/app`.
 
 Key routes include:
 
-- `/` homepage (hero, trust badges, service highlights, benefits, signature experiences, testimonials placeholder, FAQ preview, CTA)
+- `/` homepage (hero, trust badges, service highlights, benefits, signature experiences, FAQ preview, CTA)
 - `/contact` multi-step travel inquiry form with a visible "What happens next" section
 - `/disney`, `/universal`, `/vip-concierge`, `/special-events` built from a shared service-page template pattern
 - `/thank-you` confirmation page with clear next steps
@@ -156,10 +158,6 @@ npm run test
 npm run build
 ```
 
-## Notes
+## Author
 
-- Legal/compliance copy is drafted and includes TODO markers where host-agency (Mainstreet Travel) wording may need exact language.
-- Before production launch, validate all environment variables and run:
-  - `npm run lint`
-  - `npm run test`
-  - `npm run build`
+Built by [Brianna Pirro](https://github.com/CatMamaGB).
