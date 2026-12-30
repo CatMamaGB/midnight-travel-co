@@ -11,7 +11,7 @@ export default function Header() {
           <BrandLogo showTagline={false} />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {PRIMARY_NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -25,7 +25,7 @@ export default function Header() {
 
         <Link
           href="/contact?source=header"
-          className="hidden rounded-md bg-midnight px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-royal md:inline-flex"
+          className="hidden rounded-md bg-midnight px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-royal lg:inline-flex"
         >
           Start Planning My Trip
         </Link>
